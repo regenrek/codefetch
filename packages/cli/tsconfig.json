@@ -3,6 +3,7 @@
   "compilerOptions": {
     "rootDir": "./",
     "outDir": "./dist",
+    "moduleResolution": "bundler",
     "types": ["node", "vitest/globals"]
   },
   "include": ["src/**/*", "test/**/*"],

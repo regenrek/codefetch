@@ -1,4 +1,12 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  vi,
+  type MockInstance,
+  beforeEach,
+  afterEach,
+} from "vitest";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "pathe";
@@ -49,7 +57,7 @@ describe("open command", () => {
   let tempDir: string;
   let originalCwd: string;
   let originalArgv: string[];
-  let consoleSpy: ReturnType<typeof vi.spyOn>;
+  let consoleSpy: MockInstance;
 
   beforeEach(async () => {
     // Clear all mocks before each test

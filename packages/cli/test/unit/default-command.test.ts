@@ -1,4 +1,12 @@
-import { beforeEach, afterEach, describe, expect, test, vi } from "vitest";
+import {
+  beforeEach,
+  afterEach,
+  describe,
+  expect,
+  test,
+  vi,
+  type Mock,
+} from "vitest";
 import { mkdtemp, writeFile, readFile, rm, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -27,9 +35,9 @@ const sdkMocks = vi.hoisted(() => ({
 
 vi.mock("codefetch-sdk", () => sdkMocks);
 
-let parseArgsMock: ReturnType<typeof vi.fn>;
-let loadConfigMock: ReturnType<typeof vi.fn>;
-let printHelpMock: ReturnType<typeof vi.fn>;
+let parseArgsMock: Mock;
+let loadConfigMock: Mock;
+let printHelpMock: Mock;
 
 vi.mock("../../src/index", () => ({
   parseArgs: (...args: any[]) => parseArgsMock(...args),

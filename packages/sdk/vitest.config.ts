@@ -21,7 +21,6 @@ export default defineConfig({
         "vitest.config.ts",
       ],
       include: ["src/**/*.ts"],
-      all: true,
       thresholds: {
         lines: 35,
         functions: 35,

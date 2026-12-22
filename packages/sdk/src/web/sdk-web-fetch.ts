@@ -23,9 +23,8 @@ import { createCache, CacheInterface } from "../cache/index.js";
 
 // Import these from validation module using dynamic import to avoid Node.js deps
 async function loadValidationHelpers() {
-  const { generateCacheKey, validateCachedContent } = await import(
-    "../cache/validation.js"
-  );
+  const { generateCacheKey, validateCachedContent } =
+    await import("../cache/validation.js");
   return { generateCacheKey, validateCachedContent };
 }
 

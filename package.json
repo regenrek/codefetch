@@ -14,22 +14,17 @@
     "release:cli": "tsx scripts/release-fix-workspace.ts",
     "release:legacy": "tsx scripts/release.ts",
     "release:sdk": "cd packages/sdk && tsx ../../scripts/release.ts",
-    "release:all": "pnpm release:sdk && pnpm release:cli",
-    "knip": "knip"
+    "release:all": "pnpm release:sdk && pnpm release:cli"
   },
   "devDependencies": {
-    "@types/node": "^22.10.5",
-    "@vitest/coverage-v8": "^2.1.8",
-    "eslint": "^9.18.0",
-    "eslint-config-unjs": "^0.4.2",
-    "prettier": "^3.4.2",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.3",
-    "unbuild": "3.2.0",
-    "vitest": "^2.1.8"
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-unjs": "^0.6.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "unbuild": "^3.6.1",
+    "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@9.14.4",
-  "dependencies": {
-    "knip": "^5.62.0"
-  }
+  "packageManager": "pnpm@11.29.1"
 }

@@ -6,7 +6,7 @@
  * a streaming implementation using native Worker APIs.
  */
 
-import { join } from "node:path";
+import { join, resolve, sep } from "node:path";
 import { mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { mkdtemp } from "node:fs/promises";
@@ -216,6 +216,10 @@ export class GitHubApiClient {
 
       try {
         const targetPath = join(targetDir, relativePath);
+        // Entry names come from the archive and may contain ".."
+        if (!resolve(targetPath).startsWith(resolve(targetDir) + sep)) {
+          throw new Error("Entry points outside the target directory");
+        }
         const targetDirPath = join(
           targetDir,
           relativePath.slice(0, Math.max(0, relativePath.lastIndexOf("/")))

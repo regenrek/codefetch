@@ -1,4 +1,3 @@
-import { loadConfig } from "c12";
 import {
   type CodefetchConfig,
   getDefaultConfig,
@@ -21,6 +20,8 @@ export async function loadCodefetchConfig(
   const defaults = getDefaultConfig();
   const customMerger = createCustomConfigMerger();
 
+  // c12 is ESM-only: a dynamic import keeps the CJS build loadable
+  const { loadConfig } = await import("c12");
   const { config } = await loadConfig<CodefetchConfig>({
     name: "codefetch",
     cwd,

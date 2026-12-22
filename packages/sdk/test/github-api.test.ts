@@ -1,3 +1,7 @@
+import { mkdtemp, readdir, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import AdmZip from "adm-zip";
 import { describe, test, expect, vi, beforeEach } from "vitest";
 import { GitHubApiClient } from "../src/web/github-api";
 
@@ -8,6 +12,7 @@ describe("GitHub API Client", () => {
     warn: vi.fn(),
     debug: vi.fn(),
     error: vi.fn(),
+    success: vi.fn(),
   };
 
   beforeEach(() => {
@@ -75,6 +80,29 @@ describe("GitHub API Client", () => {
       await expect(client.downloadZipArchive()).rejects.toThrow(
         "Failed to download archive: 404 Not Found"
       );
+    });
+  });
+
+  describe("downloadToDirectory", () => {
+    test("should not write entries outside the target directory", async () => {
+      const zip = new AdmZip();
+      zip.addFile("repo/ok.txt", Buffer.from("ok"));
+      zip.addFile("repo/evil.txt", Buffer.from("evil"));
+      // Rename afterwards, because addFile may clean up the name
+      zip.getEntry("repo/evil.txt")!.entryName = "repo/../evil.txt";
+      globalThis.fetch = vi
+        .fn()
+        .mockResolvedValue(new Response(new Uint8Array(zip.toBuffer())));
+
+      const tempDir = await mkdtemp(join(tmpdir(), "codefetch-test-"));
+      try {
+        await client.downloadToDirectory(join(tempDir, "target"));
+
+        const written = await readdir(tempDir, { recursive: true });
+        expect(written.sort()).toEqual(["target", join("target", "ok.txt")]);
+      } finally {
+        await rm(tempDir, { recursive: true, force: true });
+      }
     });
   });
 
